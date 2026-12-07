@@ -1,0 +1,133 @@
+% ============================================================
+%  PRÉSENTATION DE SOUTENANCE -- Beamer, thème Madrid
+%  Fichier principal : ne pas modifier (sauf les noms si besoin)
+%  Chaque personne modifie SEULEMENT son fichier dans diapos/
+%  Compiler : Outils -> Compiler et visualiser (2 fois)
+%  Les transitions s'affichent en plein écran dans un lecteur PDF
+%  (Adobe Acrobat Reader : Ctrl + L)
+% ============================================================
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shadows}
+
+\graphicspath{{images/}}
+
+% ---------- Thème Madrid aux couleurs de l'ENTA ----------
+\usetheme{Madrid}
+\definecolor{bleuenta}{RGB}{31,78,121}
+\definecolor{bleuclair}{RGB}{91,155,213}
+\setbeamercolor{structure}{fg=bleuenta}
+\setbeamercolor{palette primary}{bg=bleuenta,fg=white}
+\setbeamercolor{palette secondary}{bg=bleuenta!85,fg=white}
+\setbeamercolor{palette tertiary}{bg=bleuenta!70,fg=white}
+\setbeamercolor{frametitle}{bg=bleuenta,fg=white}
+\setbeamercolor{title}{bg=bleuenta,fg=white}
+\setbeamercolor{block title}{bg=bleuenta,fg=white}
+\setbeamercolor{block body}{bg=bleuclair!12}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+% ---------- Étiquette de la personne qui parle (en haut à droite) ----------
+\newcommand{\orateur}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east, fill=bleuclair!25, text=bleuenta, font=\scriptsize\bfseries,
+          rounded corners=3pt, inner sep=3pt] at ([xshift=-4pt,yshift=-30pt]current page.north east) {#1};
+  \end{tikzpicture}}
+
+% ---------- Diapositive de transition quand une nouvelle personne prend la parole ----------
+% \intervenant{Titre de la partie}{Nom de la personne}
+\newcommand{\intervenant}[2]{%
+  \begin{frame}[plain]
+    \transdissolve[duration=0.8]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[bleuenta] (current page.south west) rectangle (current page.north east);
+      \fill[bleuclair!60] ([yshift=-0.9cm]current page.west) rectangle ([yshift=-1.0cm]current page.east);
+      \node[text=white, font=\Huge\bfseries, align=center] at ([yshift=0.6cm]current page.center) {#1};
+      \node[text=white, font=\Large, align=center] at ([yshift=-1.8cm]current page.center) {Présenté par \textbf{#2}};
+      \node[anchor=south east, inner sep=6pt] at (current page.south east)
+        {\includegraphics[height=1.6cm]{illustration-ia.png}};
+    \end{tikzpicture}
+  \end{frame}}
+
+\title[Biais et hallucinations de l'IA]{Biais et hallucinations\\de l'intelligence artificielle}
+\subtitle{Rapport de soutenance}
+\author[Ouahiddyne, Boumhaout, Bouzzine, Ahmamouch]{Malak Ouahiddyne \and Fatima Ezzahra Boumhaout \\ Btissam Bouzzine \and Aicha Ahmamouch}
+\institute[ENTA Dakhla]{École Nationale des Technologies Avancées -- Dakhla}
+\date{10/12/2026}
+
+\begin{document}
+
+% ============================================================
+% Page de garde
+% ============================================================
+\begin{frame}[plain]
+  \transdissolve[duration=0.8]
+  \centering
+  \includegraphics[width=0.55\textwidth]{logo-ecole.png}\\[0.15cm]
+  {\color{bleuenta}\rule{0.9\textwidth}{1pt}}\\[0.15cm]
+  {\large\bfseries\color{bleuenta} Rapport de soutenance\par}
+  \vspace{0.1cm}
+  {\Large\bfseries\color{bleuenta} Biais et hallucinations de l'intelligence artificielle\par}
+  {\color{bleuenta}\rule{0.9\textwidth}{1pt}}\\[0.2cm]
+  \includegraphics[height=1.7cm]{illustration-ia.png}\\[0.15cm]
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Présenté par :}\\
+      Malak Ouahiddyne\\
+      Fatima Ezzahra Boumhaout\\
+      Btissam Bouzzine\\
+      Aicha Ahmamouch
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \small\textbf{Encadré par :} Pr A. JIBOUNI\\[4pt]
+      \textbf{École :} ENTA -- Dakhla\\[4pt]
+      \textbf{Date :} 10/12/2026
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Plan
+% ============================================================
+\begin{frame}{Plan de la présentation}
+  \transdissolve[duration=0.6]
+  \begin{enumerate}[<+->]
+    \item Introduction \hfill {\small\color{bleuenta} Fatima}
+    \item Axe 1 -- Les fondements de l'IA \hfill {\small\color{bleuenta} Fatima}
+    \item Axe 2 -- Les biais et les hallucinations : origines et mécanismes \hfill {\small\color{bleuenta} Malak}
+    \item Axe 3 -- Définition, manifestations et causes \hfill {\small\color{bleuenta} Btissam}
+    \item Axe 4 -- Solutions et perspectives \hfill {\small\color{bleuenta} Aicha}
+    \item Conclusion \hfill {\small\color{bleuenta} Malak}
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+% Les parties : un fichier par partie (dossier diapos/)
+% ============================================================
+\input{diapos/0-introduction}
+\input{diapos/1-axe1-fondements}
+\input{diapos/2-axe2-origines-mecanismes}
+\input{diapos/3-axe3-definition-manifestations-causes}
+\input{diapos/4-axe4-solutions-perspectives}
+\input{diapos/5-conclusion}
+
+% ============================================================
+% Merci
+% ============================================================
+\begin{frame}[plain]
+  \transdissolve[duration=0.8]
+  \centering
+  \vspace{1cm}
+  {\Huge\bfseries\color{bleuenta} Merci pour votre attention\par}
+  \vspace{0.6cm}
+  {\Large Avez-vous des questions ?\par}
+  \vspace{0.8cm}
+  \includegraphics[height=2.5cm]{illustration-ia.png}
+\end{frame}
+
+\end{document}
