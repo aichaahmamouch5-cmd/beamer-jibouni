@@ -31,12 +31,22 @@
 \setbeamercolor{block body}{bg=bleuclair!12}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}[circle]
+% Puces (items) en rouge
+\setbeamercolor{item}{fg=red!80!black}
+\setbeamercolor{alerted text}{fg=red!80!black}
 
 % ---------- Étiquette de la personne qui parle (en haut à droite) ----------
 \newcommand{\orateur}[1]{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north east, fill=bleuclair!25, text=bleuenta, font=\scriptsize\bfseries,
           rounded corners=3pt, inner sep=3pt] at ([xshift=-4pt,yshift=-30pt]current page.north east) {#1};
+  \end{tikzpicture}}
+
+% ---------- Image IA en bas à droite d'une diapositive : \photo{nom-image.png}
+\newcommand{\photo}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east, inner sep=0pt] at ([xshift=-0.3cm,yshift=0.55cm]current page.south east)
+      {\includegraphics[height=2.3cm]{#1}};
   \end{tikzpicture}}
 
 % ---------- Diapositive de transition quand une nouvelle personne prend la parole ----------
@@ -48,7 +58,7 @@
       \fill[bleuenta] (current page.south west) rectangle (current page.north east);
       \fill[bleuclair!60] ([yshift=-0.9cm]current page.west) rectangle ([yshift=-1.0cm]current page.east);
       \node[text=white, font=\Huge\bfseries, align=center] at ([yshift=0.6cm]current page.center) {#1};
-      \node[text=white, font=\Large, align=center] at ([yshift=-1.8cm]current page.center) {Présenté par \textbf{#2}};
+      \node[text=white, font=\Large, align=center] at ([yshift=-1.8cm]current page.center) {Présenté par {\bfseries #2}};
       \node[anchor=south east, inner sep=6pt] at (current page.south east)
         {\includegraphics[height=1.6cm]{illustration-ia.png}};
     \end{tikzpicture}
@@ -105,6 +115,10 @@
     \item Conclusion \hfill {\small\color{bleuenta} Malak}
   \end{enumerate}
 \end{frame}
+
+% Dans les parties, les mots importants (\textbf{...}) s'affichent en rouge
+\let\textbfnormal\textbf
+\renewcommand{\textbf}[1]{{\bfseries\color{red!80!black}#1}}
 
 % ============================================================
 % Les parties : un fichier par partie (dossier diapos/)

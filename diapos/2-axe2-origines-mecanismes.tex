@@ -9,16 +9,43 @@
 \begin{frame}{Axe 2 -- Origines des biais}
   \transdissolve[duration=0.6]
   \orateur{Malak Ouahiddyne}
-  \begin{itemize}[<+->]
-    \item À compléter par Malak
+  \centering
+  \begin{tikzpicture}[
+      etape/.style={rectangle, rounded corners=4pt, draw=bleuenta, line width=0.8pt,
+                    fill=bleuclair!20, minimum width=2.6cm, minimum height=1cm,
+                    align=center, font=\footnotesize\bfseries},
+      fleche/.style={->, >=stealth, line width=1pt, bleuenta}]
+    \node[etape] (d) at (0,0)   {Données\\d'entraînement};
+    \uncover<2->{\node[etape] (c) at (3.3,0) {Conception\\du modèle}; \draw[fleche] (d) -- (c);}
+    \uncover<3->{\node[etape] (e) at (6.6,0) {Entraînement}; \draw[fleche] (c) -- (e);}
+    \uncover<4->{\node[etape] (u) at (9.9,0) {Utilisation\\et décisions}; \draw[fleche] (e) -- (u);
+      \draw[fleche, dashed] (u.south) -- ++(0,-0.6) -| node[pos=0.25, below, font=\scriptsize\itshape, text=black]
+           {boucle de rétroaction} (d.south);}
+  \end{tikzpicture}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item<1-> Données \textbf{non représentatives} ou reflétant des inégalités passées
+    \item<2-> Choix des concepteurs : variables, objectif à optimiser
+    \item<3-> Le modèle optimise la précision \textbf{moyenne} et favorise le groupe majoritaire
+    \item<4-> Les décisions produisent de nouvelles données biaisées
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Axe 2 -- Mécanisme des hallucinations}
   \transdissolve[duration=0.6]
   \orateur{Malak Ouahiddyne}
+  \photo{ia-hallucination.png}
   \begin{itemize}[<+->]
-    \item À compléter par Malak
+    \item Un modèle de langage choisit le mot \textbf{le plus probable}, pas le mot \textbf{vrai}.
+    \item Quand il ne connaît pas la réponse, il \textbf{comble les trous} avec une
+          suite plausible.
+    \item Il est entraîné à toujours répondre, plutôt qu'à dire « je ne sais pas ».
+    \item Résultat : une réponse \textbf{convaincante mais fausse}.
   \end{itemize}
+  \vspace{0.3cm}
+  \uncover<5->{%
+  \begin{minipage}{0.76\textwidth}\begin{block}{Exemple}
+    En 2023, des avocats ont cité devant un tribunal américain des décisions de justice
+    inventées par un assistant conversationnel (affaire \emph{Mata v. Avianca}).
+  \end{block}\end{minipage}}
 \end{frame}
-
